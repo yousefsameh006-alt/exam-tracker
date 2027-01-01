@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الامتحانات</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--soft:#eaf0ff;--line:#dbe2f2;--tx:#0a1022;--mut:#5d6783;--ac:#1d4ed8;--ac2:#0a1022;--ok:#1d4ed8;--warn:#0a1022;--bad:#c4314b;--nav:#05070f;--hero:linear-gradient(125deg,#05070f 10%,#0c1d52 60%,#1d4ed8)}
+.pink{--bg:#fff6fa;--soft:#ffe8f1;--line:#f7d3e2;--tx:#3b1028;--mut:#8a5a73;--ac:#d6336c;--ac2:#f7a8c6;--ok:#d6336c;--warn:#f7a8c6;--nav:#b82a5b;--hero:linear-gradient(125deg,#b82a5b,#e64980 55%,#f783ac)}
+.dark{--bg:#05070f;--card:#0d1224;--soft:#151d38;--line:#243052;--tx:#f5f7ff;--mut:#97a2c4;--ac:#3b6cff;--ac2:#a9c0ff;--ok:#3b6cff;--warn:#a9c0ff;--bad:#ff7a8a;color-scheme:dark}
+.pink.dark{--bg:#160a11;--card:#24121c;--soft:#331a28;--line:#4b2a3b;--tx:#fff0f6;--mut:#cf9db5;--ac:#e64980;--ac2:#ffc2d8;--ok:#e64980;--warn:#ffc2d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",Tahoma,sans-serif}
+aside{position:sticky;top:0;z-index:30;background:var(--nav);color:#fff;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px max(16px,calc((100% - 1100px)/2))}
+aside h1{font-size:1.25rem;margin:0;margin-inline-end:18px}aside .sp{flex:1}
+main{max-width:1100px;margin:auto;padding:26px 16px}
+h2,h3{margin:0 0 12px}
+button,input,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 14px}
+button{cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-2px)}
+aside button{background:transparent;color:#fff;border-color:transparent;border-radius:99px}
+aside button.on{background:#fff;color:#0a1022;font-weight:700}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=number]{width:80px}
+.page{display:none}.page.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px #0a102214}
+.mut{color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-block:10px}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;padding:0;overflow:hidden;background:var(--hero);color:#fff;border:0;box-shadow:0 26px 45px -18px var(--ac);transition:transform .15s}
+#hero .mut{color:#ffffffc4}#hero h2{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.25}
+#hero .info{padding:30px}
+#hero .stub{background:#ffffff1c;border-inline-start:2px dashed #ffffff80;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px}
+.stub b{display:block;font-size:1.7rem;margin-bottom:12px}
+.clock{display:flex;gap:10px;margin:18px 0;direction:ltr;justify-content:flex-end}
+.clock div{background:#fff;color:#0a1022;border-radius:14px;min-width:68px;padding:6px;text-align:center;box-shadow:0 6px 0 #0004}.clock b{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}.kpi .box{margin:0;border-top:4px solid var(--ac)}.kpi b{display:block;font-size:2rem}
+#road{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;perspective:900px}
+.day{text-align:start;padding:16px;border-radius:20px;box-shadow:0 8px 0 var(--line)}.day:hover{transform:rotateX(9deg) translateY(-6px)}
+.day strong{display:block;font-size:1.8rem;color:var(--ac)}.day span{display:block;min-height:52px;font-weight:600}.day small{color:var(--mut)}
+.day.next{background:var(--hero);color:#fff;border:0}.day.next strong,.day.next small{color:#fff}.day.past{opacity:.5}
+#subs{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.list button{display:block;width:100%;text-align:start;margin-bottom:8px}.list button.on{background:var(--soft);border-color:var(--ac)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+.ring{display:block;width:min(300px,100%);margin:14px auto 24px;transform:perspective(600px) rotateX(20deg);filter:drop-shadow(0 9px 0 var(--soft))}
+.ring path{fill:var(--line);cursor:pointer}.ring path.on{fill:var(--ok)}.ring path.mid{fill:var(--warn)}.ring text{fill:var(--tx);font-size:22px;font-weight:700;text-anchor:middle}
+.next-lec{display:block;width:100%;padding:14px;font-weight:700;background:var(--ac);border:0;color:#fff}
+.tools button.on{border-color:var(--ac);background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.tile{text-align:center;padding:8px;box-shadow:0 4px 0 var(--line)}.tile b{display:block;font-size:1.3rem}.tile small{font-size:.72rem}
+.tile.on{background:var(--ok);color:#fff}.tile.mid{background:var(--warn);color:var(--card)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl{display:flex;gap:10px;align-items:center;overflow-x:auto;padding:16px 4px 24px}
+.plain{flex:0 0 74px;text-align:center;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.plain b{display:block;font-size:1.5rem}.plain small{color:var(--mut)}.plain.today{border:2px solid var(--ac)}
+.cal{flex:0 0 210px;align-self:stretch;min-height:310px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 0 var(--soft),0 18px 30px #0a102226;padding-bottom:16px}
+.cal header{background:var(--hero);color:#fff;padding:10px;font-weight:700}
+.cal strong{display:block;font-size:4.2rem;line-height:1.2;color:var(--ac)}.cal h3{font-size:1rem;margin:12px 10px 6px}
+#timer{max-width:520px;margin:auto;text-align:center}#timer .row{justify-content:center}
+#time{font-size:5rem;direction:ltr;font-variant-numeric:tabular-nums}#go{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(max-width:760px){aside{position:static}aside h1{width:100%}#hero,#subs{grid-template-columns:minmax(0,1fr)}.clock div{min-width:58px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+aside .br{width:100%}
+aside .sw{direction:ltr;position:relative;width:66px;height:32px;padding:0;border:1px solid #ffffff66;border-radius:99px;background:#ffffff22}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:left .25s}
+.sw[aria-checked=true] i{left:37px}
+#color i{background:#1d4ed8;border:2px solid #fff}#color[aria-checked=true] i{background:#f783ac}
+#theme i{background:#fff}#theme i:before{content:"☀️"}#theme[aria-checked=true] i:before{content:"🌙"}
+#road{margin-bottom:22px}.day.sel{outline:3px solid var(--ac);outline-offset:2px}#subs{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><h1>رحلة الامتحانات</h1><span class="sp"></span>
+<button id="color" class="sw" role="switch" aria-label="أزرق أو وردي" title="أزرق / وردي"><i></i></button>
+<button id="theme" class="sw" role="switch" aria-label="ليلي أو نهاري" title="ليلي / نهاري"><i></i></button>
+<span class="br"></span>
+<button data-view="home">الرئيسية</button><button data-view="plan">الخط الزمني</button><button data-view="focus">المؤقت</button><button data-view="report">الإحصائيات</button>
+<span class="sp"></span>
+<button id="exp">نسخة احتياطية</button><button id="imp">استرجاع</button><input type="file" id="file" accept=".json" hidden></aside>
+<main>
+<div class="page" data-page="home"><section class="box" id="hero"></section><div class="kpi" id="total"></div><h3>موادك، دوس على المادة تظهر تحت</h3><div id="road"></div><div id="subs"></div></div>
+<div class="page" data-page="plan"><h2>من النهارده لآخر امتحان</h2><div class="tl" id="plan"></div></div>
+<div class="page" data-page="focus"><section class="box" id="timer"><h2>جلسة مذاكرة</h2><select id="ps"></select><div id="mode" class="mut"></div><div id="time"></div>
+<div class="row"><button id="go"></button><button id="end">إنهاء وحفظ</button><button id="reset">إلغاء</button></div>
+<div class="row"><label>مذاكرة <input type="number" id="fm" min="1" max="240"></label><label>راحة <input type="number" id="bm" min="1" max="60"></label></div></section></div>
+<div class="page" data-page="report"><h2>الإحصائيات والسرعة</h2><div id="stats"></div></div>
+</main></div>
+<script>
+const EX=[
+["Cosmetic Preparations","2026-12-31","11:30","12:30"],
+["Introduction to Political Sciences","2027-01-02","14:00","16:00"],
+["Pharmaceutical Dosage Forms III","2027-01-05","09:00","11:00"],
+["Community Pharmacy Practice","2027-01-09","09:00","11:00"],
+["Critical Thinking","2027-01-11","09:00","11:00"],
+["Scientific Writing and Communication Skills","2027-01-13","09:00","10:00"],
+["Pathology","2027-01-16","09:00","10:00"],
+["Pharmacology II","2027-01-21","14:00","16:00"]
+].map(([n,d,a,b],i)=>({i,n,d,a,b,start:new Date(d+"T"+a),stop:new Date(d+"T"+b)}));
+const KEY="examTracker1",$=id=>document.getElementById(id);
+const fresh=()=>({subs:EX.map(e=>({count:14,done:[],room:"",seat:"",mid:[],when:{}})),log:[],fm:25,bm:5,hours:6,light:false,sel:0,t:null});
+let S=fresh();
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+S.subs.forEach((s,i)=>{s.mid=s.mid||[];s.when=s.when||{};if(!S.v3){s.room="";s.seat=""}});S.v3=1;
+function setLec(i,k,st){
+  const s=S.subs[i];s.done=s.done.filter(x=>x!=k);s.mid=s.mid.filter(x=>x!=k);delete s.when[k];
+  if(st){s.done.push(k);if(st=="mid")s.mid.push(k);else s.when[k]=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"numeric"})}
+}
+const fresh_n=s=>s.done.length-s.mid.length;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("المتصفح مش قادر يحفظ. افتح الملف في Chrome أو Edge.")}};
+const esc=v=>String(v).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const upcoming=()=>EX.filter(e=>e.stop>new Date());
+const days=e=>Math.round((new Date(e.d+"T00:00")-new Date().setHours(0,0,0,0))/864e5);
+const left=i=>S.subs[i].count-S.subs[i].done.length;
+const mins=i=>S.log.filter(l=>l.s==i).reduce((a,l)=>a+l.m,0);
+const hm=m=>`${Math.floor(m/60)} س ${Math.round(m%60)} د`;
+const nice=e=>e.start.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+const clock=e=>`من ${e.a} لحد ${e.b}`;
+function pace(i){
+  const n=fresh_n(S.subs[i]),m=mins(i);
+  if(n&&m)return m/n;
+  let tm=0,tn=0;S.subs.forEach((s,k)=>{if(mins(k)&&fresh_n(s)){tm+=mins(k);tn+=fresh_n(s)}});
+  return tn?tm/tn:45;
+}
+let shown;
+function hero(){
+  const [e,nx]=upcoming();shown=e?e.i:-1;
+  if(!e){$("hero").innerHTML='<div class="info"><h2>خلصت كل الامتحانات، مبروك</h2></div>';return}
+  const s=S.subs[e.i],d=days(e);
+  $("hero").innerHTML=`<div class="info"><div class="mut">${d==0?"امتحانك النهارده":d==1?"امتحانك بكرة":"المادة الجاية"}</div><h2>${esc(e.n)}</h2>
+  <div>${nice(e)}، ${clock(e)}</div><div class="clock" id="cd"></div>
+  <div class="mut">${nx?`اللي بعدها: ${esc(nx.n)}، ${nice(nx)}`:"دي آخر مادة"}</div></div>
+  <div class="stub">القاعة<b>${esc(s.room)||"—"}</b>المقعد<b>${esc(s.seat)||"—"}</b><button data-go="${e.i}">${s.room||s.seat?"تعديل":"اكتب مكانك"}</button></div>`;
+  count();
+}
+function count(){
+  const e=upcoming()[0];if(!e||!$("cd"))return;
+  let x=Math.max(0,(e.start-Date.now())/1000|0);
+  $("cd").innerHTML=x?[[x/86400,"يوم"],[x/3600%24,"ساعة"],[x/60%60,"دقيقة"],[x%60,"ثانية"]].map(([v,l])=>`<div><b>${v|0}</b><small>${l}</small></div>`).join(""):"<b>الامتحان شغال دلوقتي</b>";
+}
+function road(){
+  const n=upcoming()[0];
+  $("road").innerHTML=EX.map(e=>{const past=e.stop<new Date(),d=days(e),s=S.subs[e.i];
+  return `<button class="day ${S.sel==e.i?"sel ":""}${past?"past":n&&n.i==e.i?"next":""}" data-go="${e.i}"><strong>${e.start.getDate()}/${e.start.getMonth()+1}</strong><span>${esc(e.n)}</span><small>${past?"خلص":d?`فاضل ${d} يوم`:"النهارده"}، ${s.done.length}/${s.count} محاضرة</small></button>`}).join("");
+}
+function ring(i){
+  const s=S.subs[i],N=s.count,step=2*Math.PI/N,gap=N>1?Math.min(.04,step/5):.001;
+  const p=(r,a)=>`${100+r*Math.sin(a)} ${100-r*Math.cos(a)}`;
+  let h="";
+  for(let k=0;k<N;k++){const a=k*step+gap/2,b=(k+1)*step-gap/2,big=b-a>Math.PI?1:0;
+    h+=`<path class="${s.mid.includes(k)?"mid":s.done.includes(k)?"on":""}" data-s="${i}" data-k="${k}" d="M${p(95,a)}A95 95 0 ${big} 1 ${p(95,b)}L${p(62,b)}A62 62 0 ${big} 0 ${p(62,a)}Z"><title>محاضرة ${k+1}</title></path>`}
+  return `<svg class="ring" viewBox="0 0 200 200">${h}<text x="100" y="108">${s.done.length} / ${N}</text></svg>`;
+}
+function subs(){
+  const e=EX[S.sel]||EX[0],s=S.subs[e.i];
+  $("subs").innerHTML=`<section class="box"><h3 dir="ltr">${esc(e.n)}</h3><div class="mut">${nice(e)}، ${clock(e)}</div>${ring(e.i)}
+  <p>خلصت <b>${s.done.length}</b> (منهم ${s.mid.length} من الميد)، وباقي <b>${left(e.i)}</b></p>
+  ${(()=>{const k=[...Array(s.count).keys()].find(k=>!s.done.includes(k));return k===undefined?"<p><b>المادة دي خلصانة</b></p>":`<button class="next-lec" data-next="${k}">خلصت محاضرة رقم ${k+1}</button>`})()}
+  <div class="row tools">لما تدوس على رقم:<button data-tool="on" class="${S.tool!="mid"?"on":""}">ذاكرتها دلوقتي</button><button data-tool="mid" class="${S.tool=="mid"?"on":""}">متذاكرة من الميد</button></div>
+  <div class="tiles">${[...Array(s.count).keys()].map(k=>{const st=s.mid.includes(k)?"mid":s.done.includes(k)?"on":"";return `<button class="tile ${st}" data-s="${e.i}" data-k="${k}"><b>${k+1}</b><small>${st=="mid"?"ميد":st?"تمت "+(s.when[k]||""):"لسه"}</small></button>`}).join("")}</div>
+  <div class="row">محاضرات الميد من <input type="number" id="from" min="1" max="${s.count}" value="1"> لـ <input type="number" id="to" min="1" max="${s.count}"><button data-range>علّمهم ميد</button></div>
+  <div class="row"><label>عدد المحاضرات <input type="number" min="1" max="80" value="${s.count}" data-s="${e.i}" data-f="count"></label>
+  <label>القاعة <input size="8" value="${esc(s.room)}" data-s="${e.i}" data-f="room"></label><label>المقعد <input size="6" value="${esc(s.seat)}" data-s="${e.i}" data-f="seat"></label></div></section>`;
+}
+function stats(){
+  const all=S.subs.reduce((a,s)=>a+s.count,0),done=S.subs.reduce((a,s)=>a+s.done.length,0),pct=Math.round(done/all*100);
+  let need=0,lec=0,daily=0,rows="";
+  for(const e of upcoming()){
+    need+=left(e.i)*pace(e.i);lec+=left(e.i);
+    const d=Math.max(1,days(e)),r=need/(d*S.hours*60);daily=Math.max(daily,Math.ceil(lec/d));
+    rows+=`<div class="line"><span dir="ltr">${esc(e.n)}</span><b style="color:var(--${r>1?"bad":r>.75?"warn":"ok"})">${r>1?"مش هتلحق بالمعدل ده":r>.75?"هتلحق بالعافية":"ماشي كويس"}</b></div>`;
+  }
+  const k=(l,v)=>`<div class="box"><span class="mut">${l}</span><b>${v}</b></div>`;
+  const today=new Date().toDateString(),sum=a=>a.reduce((x,l)=>x+l.m,0),tot=sum(S.log),td=sum(S.log.filter(l=>l.d==today));
+  $("total").innerHTML=k("إنجازك",pct+"%")+k("محاضرات فاضلة",all-done)+k("ذاكرت النهارده",hm(td));
+  $("stats").innerHTML=`<div class="kpi">${k("إجمالي المذاكرة",hm(tot))+k("عدد الجلسات",S.log.length)+k("متوسط المحاضرة",tot&&S.subs.some(fresh_n)?Math.round(tot/S.subs.reduce((a,s)=>a+fresh_n(s),0))+" دقيقة":"لا توجد بيانات")}</div>
+  <section class="box"><label>ساعات مذاكرتك في اليوم <input type="number" id="hrs" min="1" max="18" value="${S.hours}"></label>${rows}</section>`;
+}
+const len=()=>(S.t&&S.t.brk?S.bm:S.fm)*60;
+const remain=()=>!S.t?S.fm*60:S.t.end?Math.max(0,Math.ceil((S.t.end-Date.now())/1000)):S.t.rem;
+function timer(){
+  const r=remain();
+  $("time").textContent=`${String(r/60|0).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`;
+  $("mode").textContent=S.t&&S.t.brk?"وقت الراحة":"وقت المذاكرة";
+  $("go").textContent=S.t&&S.t.end?"إيقاف مؤقت":"ابدأ";
+}
+function finish(auto){
+  const t=S.t;if(!t)return;
+  if(!t.brk){const m=(t.len-remain())/60;if(m>=1)S.log.push({s:t.s,m:Math.round(m),d:new Date(t.end||Date.now()).toDateString()})}
+  S.t=null;
+  if(auto&&!t.brk)S.t={brk:true,s:t.s,len:S.bm*60,rem:S.bm*60};
+  if(auto)try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+.5)}catch(e){}
+  save();stats();timer();
+}
+function plan(){
+  const last=days(EX[EX.length-1]);let out="";
+  for(let d=0;d<=last;d++){
+    const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+d);
+    const ex=EX.find(e=>e.start.toDateString()==t.toDateString()),s=ex&&S.subs[ex.i];
+    const wd=t.toLocaleDateString("ar-EG",{weekday:"long"}),mo=t.toLocaleDateString("ar-EG",{month:"long"});
+    out+=ex?`<article class="cal"><header>${mo} ${t.getFullYear()}</header><strong>${t.getDate()}</strong><div>${wd}</div><h3 dir="ltr">${esc(ex.n)}</h3><div class="mut">${clock(ex)}</div>${s.room?`<div>قاعة ${esc(s.room)}</div>`:""}${s.seat?`<div>مقعد ${esc(s.seat)}</div>`:""}</article>`
+    :`<div class="plain ${d?"":"today"}"><small>${d?wd:"النهارده"}</small><b>${t.getDate()}</b><small>${mo}</small></div>`;
+  }
+  $("plan").innerHTML=out;
+}
+function all(){
+  document.documentElement.className=(S.color=="pink"?"pink ":"")+(S.dark?"dark":"");
+  $("color").setAttribute("aria-checked",S.color=="pink");$("theme").setAttribute("aria-checked",!!S.dark);
+  hero();road();subs();stats();timer();plan();
+  document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("on",x.dataset.page==(S.view||"home")));
+  document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("on",x.dataset.view==(S.view||"home")));
+}
+$("ps").innerHTML=EX.map(e=>`<option value="${e.i}">${e.n}</option>`).join("");
+$("ps").value=S.t?S.t.s:(upcoming()[0]||EX[0]).i;
+$("fm").value=S.fm;$("bm").value=S.bm;
+if(S.view=="study")S.view="home";
+if(upcoming()[0])S.sel=upcoming()[0].i;
+document.addEventListener("click",ev=>{
+  const p=ev.target.closest("[data-k]"),d=ev.target.closest("[data-go]");
+  if(p){const i=+p.dataset.s,k=+p.dataset.k,s=S.subs[i],st=S.tool=="mid"?"mid":"on",cur=s.mid.includes(k)?"mid":s.done.includes(k)?"on":"";setLec(i,k,cur==st?"":st);save();all()}
+  const nl=ev.target.closest("[data-next]"),tl=ev.target.closest("[data-tool]");
+  if(nl){setLec(S.sel,+nl.dataset.next,"on");save();all()}
+  if(tl){S.tool=tl.dataset.tool;save();all()}
+  if(ev.target.closest("[data-range]")){const a=Math.max(1,+$("from").value||1),b=Math.min(S.subs[S.sel].count,+$("to").value||0);for(let k=a-1;k<b;k++)setLec(S.sel,k,"mid");save();all()}
+  if(d){S.sel=+d.dataset.go;save();all();if(d.closest("#hero"))$("subs").scrollIntoView({behavior:"smooth"})}
+  const v=ev.target.closest("[data-view]");if(v){S.view=v.dataset.view;save();all()}
+});
+document.addEventListener("change",ev=>{
+  const x=ev.target,v=Math.round(+x.value);
+  if(x.dataset.f){const s=S.subs[x.dataset.s];
+    if(x.dataset.f=="count"){s.count=Math.min(80,Math.max(1,v||1));s.done=s.done.filter(k=>k<s.count);s.mid=s.mid.filter(k=>k<s.count)}else s[x.dataset.f]=x.value}
+  else if(x.id=="hrs")S.hours=Math.min(18,Math.max(1,v||6));
+  else if(x.id=="fm"||x.id=="bm")S[x.id]=Math.max(1,v||(x.id=="fm"?25:5));
+  else return;
+  save();all();
+});
+$("go").onclick=()=>{
+  if(!S.t)S.t={brk:false,s:+$("ps").value,len:len(),rem:S.fm*60};
+  if(S.t.end){S.t.rem=remain();S.t.end=0}else S.t.end=Date.now()+S.t.rem*1000;
+  save();timer();
+};
+$("end").onclick=()=>finish(false);
+$("reset").onclick=()=>{S.t=null;save();timer()};
+$("theme").onclick=()=>{S.dark=!S.dark;save();all()};
+$("color").onclick=()=>{S.color=S.color=="pink"?"blue":"pink";save();all()};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="exam-backup.json";a.click()};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=async ev=>{
+  try{const d=JSON.parse(await ev.target.files[0].text());
+    if(!Array.isArray(d.subs)||d.subs.length!=EX.length||!Array.isArray(d.log))throw 0;
+    S={...fresh(),...d};save();location.reload()}
+  catch(e){alert("الملف ده مش نسخة احتياطية صالحة")}
+};
+$("hero").onmousemove=ev=>{const h=$("hero"),r=h.getBoundingClientRect();h.style.transform=`perspective(1000px) rotateY(${((ev.clientX-r.left)/r.width-.5)*6}deg) rotateX(${(.5-(ev.clientY-r.top)/r.height)*6}deg)`};
+$("hero").onmouseleave=()=>$("hero").style.transform="";
+$("plan").addEventListener("wheel",ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();$("plan").scrollLeft-=ev.deltaY}},{passive:false});
+setInterval(()=>{
+  const e=upcoming()[0];
+  if((e?e.i:-1)!=shown)all();
+  count();
+  if(S.t&&S.t.end&&remain()==0)finish(true);else timer();
+},1000);
+all();
+</script>
+</body>
+</html>
