@@ -85,20 +85,21 @@ aside .sw{direction:ltr;position:relative;width:66px;height:32px;padding:0;borde
 </main></div>
 <script>
 const EX=[
-["Cosmetic Preparations","2026-12-31","11:30","12:30"],
-["Introduction to Political Sciences","2027-01-02","14:00","16:00"],
-["Pharmaceutical Dosage Forms III","2027-01-05","09:00","11:00"],
-["Community Pharmacy Practice","2027-01-09","09:00","11:00"],
-["Critical Thinking","2027-01-11","09:00","11:00"],
-["Scientific Writing and Communication Skills","2027-01-13","09:00","10:00"],
-["Pathology","2027-01-16","09:00","10:00"],
-["Pharmacology II","2027-01-21","14:00","16:00"]
-].map(([n,d,a,b],i)=>({i,n,d,a,b,start:new Date(d+"T"+a),stop:new Date(d+"T"+b)}));
+["Cosmetic Preparations","2026-12-31","11:30","12:30",11],
+["Introduction to Political Sciences","2027-01-02","14:00","16:00",4],
+["Pharmaceutical Dosage Forms III","2027-01-05","09:00","11:00",12],
+["Community Pharmacy Practice","2027-01-09","09:00","11:00",12],
+["Critical Thinking","2027-01-11","09:00","11:00",8],
+["Scientific Writing and Communication Skills","2027-01-13","09:00","10:00",7],
+["Pathology","2027-01-16","09:00","10:00",7],
+["Pharmacology II","2027-01-21","14:00","16:00",12]
+].map(([n,d,a,b,c],i)=>({i,n,d,a,b,c,start:new Date(d+"T"+a),stop:new Date(d+"T"+b)}));
 const KEY="examTracker1",$=id=>document.getElementById(id);
-const fresh=()=>({subs:EX.map(e=>({count:14,done:[],room:"",seat:"",mid:[],when:{}})),log:[],fm:25,bm:5,hours:6,light:false,sel:0,t:null});
+const fresh=()=>({subs:EX.map(e=>({count:e.c,done:[],room:"",seat:"",mid:[],when:{}})),log:[],fm:25,bm:5,hours:6,light:false,sel:0,t:null});
 let S=fresh();
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 S.subs.forEach((s,i)=>{s.mid=s.mid||[];s.when=s.when||{};if(!S.v3){s.room="";s.seat=""}});S.v3=1;
+if(!S.v4){S.subs.forEach((s,i)=>{if(s.count==14){s.count=EX[i].c;s.done=s.done.filter(k=>k<s.count);s.mid=s.mid.filter(k=>k<s.count)}});S.v4=1}
 function setLec(i,k,st){
   const s=S.subs[i];s.done=s.done.filter(x=>x!=k);s.mid=s.mid.filter(x=>x!=k);delete s.when[k];
   if(st){s.done.push(k);if(st=="mid")s.mid.push(k);else s.when[k]=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"numeric"})}
