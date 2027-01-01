@@ -99,7 +99,7 @@ const fresh=()=>({subs:EX.map(e=>({count:e.c,done:[],room:"",seat:"",mid:[],when
 let S=fresh();
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 S.subs.forEach((s,i)=>{s.mid=s.mid||[];s.when=s.when||{};if(!S.v3){s.room="";s.seat=""}});S.v3=1;
-if(!S.v4){S.subs.forEach((s,i)=>{if(s.count==14){s.count=EX[i].c;s.done=s.done.filter(k=>k<s.count);s.mid=s.mid.filter(k=>k<s.count)}});S.v4=1}
+if(!S.v4){S.subs.forEach((s,i)=>{if(s.count==14){s.count=EX[i].c;s.done=s.done.filter(k=>k<s.count);s.mid=s.mid.filter(k=>k<s.count)}});S.v4=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function setLec(i,k,st){
   const s=S.subs[i];s.done=s.done.filter(x=>x!=k);s.mid=s.mid.filter(x=>x!=k);delete s.when[k];
   if(st){s.done.push(k);if(st=="mid")s.mid.push(k);else s.when[k]=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"numeric"})}
